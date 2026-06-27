@@ -1,0 +1,23 @@
+# Node modules
+backend/node_modules/
+
+# Environment variables
+backend/.env
+
+# Logs
+backend/*.log
+backend/logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Build files
+backend/dist/
+backend/build/
+
+# npm cache
+npm-debug.log*
