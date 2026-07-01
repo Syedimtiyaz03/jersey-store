@@ -1,11 +1,7 @@
 const Product = require("../models/productSchema");
-const fs = require("fs");
 
 const createProduct = async (req, res)=>{
-    try{
-        
-            console.log(req.body.sizes);
-            console.log(typeof req.body.sizes);
+    try{       
         const product = await Product.create({
             ...req.body,
             image: req.file.path,
@@ -13,20 +9,13 @@ const createProduct = async (req, res)=>{
             createdBy: req.user._id,
         });
 
-        res.status(201).json({
-            sucess:true,
+        res.status(200).json({
+            success:true,
             product,
         });
     }catch(error){
-        if(req.file){
-            fs.unlink(req.file.path,(err)=>{
-                if(err){
-                    console.log("Failend to delete file",err.message);
-                }
-            });
-        }
         res.status(500).json({
-            sucess:false,
+            success:false,
             error:error.message,
         });
     }
@@ -40,17 +29,14 @@ const getProducts = async (req,res)=>{
             "name email",
         );
 
-        console.log(product);
-        console.log(typeof product);
-
-        res.status(201).json({
-            sucess:true,
+        res.status(200).json({
+            success:true,
             count:product.length,
             product,
         });
     }catch(error){
         res.status(500).json({
-            sucess:false,
+            success:false,
             error:error.message,
         });
     }
@@ -61,23 +47,23 @@ const getProduct = async (req,res)=>{
     try{
         const product = await Product.findById(req.params.id).populate(
             "createdBy",
-            "name , email",
+            "name email",
         );
 
         if(!product){
             return res.status(404).json({
-                sucess:false,
+                success:false,
                 message:"Product not found",
             });
         }
 
         res.status(200).json({
-            sucess:true,
+            success:true,
             product,
         });
     }catch(error){
         res.status(500).json({
-            sucess:false,
+            success:false,
             error:error.message
         });
     }
@@ -86,8 +72,6 @@ const getProduct = async (req,res)=>{
 
 const updateProduct = async (req,res)=>{
     try{
-        console.log(req.body)
-
         const updateData ={
             ...req.body,
         };
@@ -110,26 +94,19 @@ const updateProduct = async (req,res)=>{
         );
 
         if(!product){   
-            res.status(404).json({
-                sucess:false,
+            return res.status(404).json({
+                success:false,
                 message:"Product not found",
             });
         }
 
         res.status(200).json({
-            sucess:true,
+            success:true,
             product,
         });
     }catch(error){
-        if(req.file){
-            fs.unlink(req.file.path,(err)=>{
-                                if(err){
-                    console.log("Failend to delete file",err.message);
-                }
-            });
-        }
         res.status(500).json({
-            sucess:false,
+            success:false,
             error:error.message,
         });
     }
@@ -144,18 +121,18 @@ const deleteProduct = async (req,res)=>{
 
         if(!product){
             return res.status(404).json({
-                sucess:false,
+                success:false,
                 message:"Product not found",
             });
         }
 
         res.status(200).json({
-            sucess:true,
-            message:"Product deleted sucessfully",
+            success:true,
+            message:"Product deleted successfully",
         });
     }catch(error){
-        res.status(500).jspn({
-            sucess:false,
+        res.status(500).json({
+            success:false,
             error:error.message,
         });
     }

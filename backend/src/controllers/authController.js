@@ -1,6 +1,5 @@
 const bcrypt = require("bcrypt");
 const user = require("../models/UserSchema");
-const jwt = require("jsonwebtoken");
 const { generateToken } = require("../utils/generatetoken");
 
 const register = async (req, res) => {
@@ -11,7 +10,7 @@ const register = async (req, res) => {
 
     if (existingUser){
         return res.status(400).json({
-            sucess:false,
+            success:false,
             message:"User already exists"
         });
     }
@@ -25,12 +24,12 @@ const register = async (req, res) => {
     });
 
     res.status(201).json({
-      sucess: true,
+      success: true,
       User,
     });
   } catch (error) {
     res.status(500).json({
-      sucess: false,
+      success: false,
       error: error.message,
     });
   }
@@ -45,7 +44,7 @@ const login = async(req,res)=>{
 
         if(!existingUser){
             return res.status(404).json({
-                sucess:false,
+                success:false,
                 message:"User not found"
             });
         }
@@ -57,15 +56,15 @@ const login = async(req,res)=>{
 
         if(!isMatch){
             return res.status(400).json({
-                sucess:false,
+                success:false,
                 message:"Invalid credentials"
             });
         }
 
-       const token = await generateToken(existingUser);
+       const token = generateToken(existingUser);
 
         res.status(200).json({
-            sucess:true,
+            success:true,
             message:"Login successful",
             token,
             user:{
@@ -78,7 +77,7 @@ const login = async(req,res)=>{
         });
     }catch(error){
         res.status(500).json({
-            sucess:false,
+            success:false,
             error:error.message
         });
     }
@@ -86,21 +85,14 @@ const login = async(req,res)=>{
 
 const profile = async(req,res)=>{
     try{
-        const token = req.headers.authorization.split(" ")[1];
-
-        const decoded = await jwt.verify(
-            token,
-            process.env.JWT_SECRET
-        );
-
         res.status(200).json({
-            sucess:true,
-            decoded
+            success:true,
+            user:req.user
         });
 
     }catch(error){
         res.status(500).json({
-            sucess:false,
+            success:false,
             error:error.message
         });
     }

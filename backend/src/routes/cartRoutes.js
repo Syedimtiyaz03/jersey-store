@@ -4,7 +4,7 @@ const router = express.Router();
 
 const auth = require ("../middleware/authMiddleware");
 
-const { addToCart, getCart, updateCart, removeFromCart} = require("../controllers/cartContoller");
+const { addToCart, getCart, updateCart, removeFromCart} = require("../controllers/cartController");
 
 router.post("/addCart", auth, addToCart);
 router.get("/getCart", auth, getCart);

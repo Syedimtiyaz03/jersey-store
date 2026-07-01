@@ -10,7 +10,7 @@ const checkout = async (req, res)=>{
 
         if(!cart || cart.products.length === 0){
             return res.status(404).json({
-                sucess:false,
+                success:false,
                 message:"Cart is empty",
             });
         }
@@ -26,14 +26,14 @@ const checkout = async (req, res)=>{
 
             if(!selectedSize){
                 return res.status(400).json({
-                    sucess:false,
+                    success:false,
                     message:`${product.name} - Size ${item.size} not available`,
                 });
             }
             
             if(selectedSize.stock < item.quantity){
                 return res.status(400).json({
-                    sucess:false,
+                    success:false,
                     message: `${product.name} has only ${selectedSize.stock} items left in size ${item.size}`,
                 });
             }
@@ -69,14 +69,14 @@ const checkout = async (req, res)=>{
         await cart.save();
 
         res.status(201).json({
-            sucess:true,
-            message:"Order placed sucessfully",
+            success:true,
+            message:"Order placed successfully",
             order,
         });
 
     }catch(error){
         res.status(500).json({
-            sucess:false,
+            success:false,
             error:error.message,
         });
     }

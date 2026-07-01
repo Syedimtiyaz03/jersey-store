@@ -2,21 +2,18 @@ const Order = require ("../models/orderSchema");
 
 const createOrder = async (req, res)=>{
     try{
-        console.log("USER:", req.user);
-        console.log("BODY:", req.body);
-
         const order = await Order.create({
             ...req.body,
             user:req.user._id,
         });
 
-        res.status(201).json({
-            sucess:true,
+        res.status(200).json({
+            success:true,
             order,
         });
     }catch(error){
         res.status(500).json({
-            sucess:false,
+            success:false,
             error:error.message,
         });
     }
@@ -62,13 +59,13 @@ const getOrders = async(req, res)=>{
             },
         ]);
 
-        res.status(201).json({
-            sucess:true,
+        res.status(200).json({
+            success:true,
             orders,
         });
     }catch(error){
         res.status(500).json({
-            sucess:false,
+            success:false,
             error:error.message,
         });
     }

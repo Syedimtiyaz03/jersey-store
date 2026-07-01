@@ -37,13 +37,13 @@ const addToCart = async (req, res)=>{
         }
 
         res.status(200).json({
-            sucess:true,
+            success:true,
             cart,
         });
 
     }catch(error){
         res.status(500).json({
-            sucess:false,
+            success:false,
             error:error.message,
         });
     }
@@ -59,12 +59,12 @@ const getCart = async (req, res)=>{
         );
 
         res.status(200).json({
-            sucess:true,
+            success:true,
             cart,
         })
     }catch(error){
         res.status(500).json({
-            sucess:false,
+            success:false,
             error:error.message,
         });
     }
@@ -80,7 +80,7 @@ const updateCart = async (req, res)=>{
 
         if(!cart){
             return res.status(404).json({
-                sucess:false,
+                success:false,
                 message:" Cart not found",
             });
         }
@@ -91,7 +91,7 @@ const updateCart = async (req, res)=>{
 
         if(!item){
             return res.status(404).json({
-                sucess:false,
+                success:false,
                 message:"Cart item not found"
                 });
         }
@@ -107,12 +107,12 @@ const updateCart = async (req, res)=>{
         await cart.save();
 
         res.status(200).json({
-            sucess:true,
+            success:true,
             cart,
         });
     }catch(error){
         res.status(500).json({
-            sucess:false,
+            success:false,
             error:error.message,
         });
     }
@@ -126,7 +126,7 @@ const removeFromCart = async (req, res)=>{
 
         if(!cart){
             return res.status(404).json({
-                sucess: false,
+                success: false,
                 message:"Cart not found",
             });
         }
@@ -138,14 +138,14 @@ const removeFromCart = async (req, res)=>{
         await cart.save();
 
         res.status(201).json({
-            sucess:true,
+            success:true,
             message:"Product removed from cart",
             cart,
         });
 
     }catch(error){
         res.status(500).json({
-            sucess:false,
+            success:false,
             error:error.message,
         });
     }
